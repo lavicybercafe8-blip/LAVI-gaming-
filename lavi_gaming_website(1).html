@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090812">
+<title>LAVI GAMING</title>
+<style>
+:root{--bg:#090812;--panel:#151326;--panel2:#1d1934;--purple:#8b5cf6;--cyan:#22d3ee;--text:#f7f4ff;--muted:#aaa4c2;--line:#302a49}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#34205d 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px max(5%,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);background:#090812cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:20px}.brand span{color:var(--cyan)}nav{display:flex;gap:20px}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:white}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;padding:30px 0 24px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.02;margin:12px 0}.hero h1 em{font-style:normal;color:var(--purple)}.hero p{color:var(--muted);max-width:570px;line-height:1.7}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;background:linear-gradient(110deg,var(--purple),#6235c9);color:white}.btn.secondary{background:#24203a;border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-card{background:linear-gradient(145deg,#21163c,#11101d);border:1px solid #443263;border-radius:24px;padding:24px;box-shadow:0 20px 60px #0008}.coin{font-size:42px}.balance{font-size:38px;font-weight:900;margin:8px 0}.small{font-size:13px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 16px}.section-head h2{margin:0;font-size:24px}.section-head span{color:var(--muted);font-size:13px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.game{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}.game .emoji{font-size:34px}.game h3{margin:10px 0 4px}.game p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.game .btn{margin-top:16px;align-self:flex-start}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:18px;border-radius:16px;background:#12101f;border:1px solid var(--line)}.feature b{display:block;margin:8px 0}.feature p{margin:0;color:var(--muted);font-size:13px}
+.notice{margin-top:26px;padding:16px 18px;border:1px solid #4a3b24;background:#211b12;border-radius:14px;color:#e9d7ad;font-size:13px;line-height:1.6}
+footer{border-top:1px solid var(--line);padding:24px 20px;text-align:center;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:10}.modal.show{display:grid}.dialog{width:min(100%,420px);background:#171429;border:1px solid #51406f;border-radius:20px;padding:22px}.dialog h2{margin-top:0}.dialog p{color:var(--muted);line-height:1.6}.dialog .btn{margin-top:8px}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:18px}.games{grid-template-columns:1fr 1fr}.features{grid-template-columns:1fr}.hero-card{max-width:100%}}
+@media(max-width:440px){.games{grid-template-columns:1fr}.wrap{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">LAVI <span>GAMING</span></div><nav><a href="#games">Games</a><a href="#rewards">Rewards</a><a href="#about">About</a></nav><button class="btn secondary" onclick="showInfo()">Sign in</button></header>
+<main class="wrap">
+<section class="hero">
+ <div><div class="eyebrow">PLAY • HAVE FUN • LEVEL UP</div><h1>WELCOME TO<br><em>LAVI GAMING</em></h1><p>ਤੁਹਾਡਾ ਆਪਣਾ gaming zone! ਮਜ਼ੇਦਾਰ games ਖੇਡੋ, virtual coins ਇਕੱਠੇ ਕਰੋ ਅਤੇ leaderboard 'ਤੇ ਆਪਣੀ ਜਗ੍ਹਾ ਬਣਾਓ।</p><div class="actions"><a href="#games"><button class="btn">Explore Games →</button></a><button class="btn secondary" onclick="dailyBonus()">Claim Daily Bonus</button></div></div>
+ <div class="hero-card"><div class="coin">🪙</div><div class="small">YOUR DEMO WALLET</div><div class="balance" id="balance">1,000</div><div class="small">Virtual coins · No cash value</div></div>
+</section>
+<div class="section-head" id="games"><h2>🎮 Featured Games</h2><span>Choose your game</span></div>
+<section class="games">
+ <article class="game"><div><div class="emoji">🧠</div><h3>Quick Quiz</h3><p>ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿਓ ਅਤੇ ਆਪਣਾ score ਵਧਾਓ।</p></div><button class="btn" onclick="play('quiz')">Play Now</button></article>
+ <article class="game"><div><div class="emoji">🪨</div><h3>Rock Paper Scissors</h3><p>ਕੰਪਿਊਟਰ ਨਾਲ ਦੋਸਤਾਨਾ ਮੁਕਾਬਲਾ ਕਰੋ।</p></div><button class="btn" onclick="play('rps')">Play Now</button></article>
+ <article class="game"><div><div class="emoji">🎯</div><h3>Number Challenge</h3><p>1 ਤੋਂ 10 ਵਿਚਕਾਰ ਸਹੀ ਨੰਬਰ ਲੱਭੋ।</p></div><button class="btn" onclick="play('number')">Play Now</button></article>
+</section>
+<div class="section-head" id="rewards"><h2>🎁 Rewards & Progress</h2><span>Demo features</span></div>
+<section class="features">
+ <div class="feature"><div class="emoji">🎁</div><b>Daily Bonus</b><p>ਹਰ ਦਿਨ demo wallet ਵਿੱਚ 50 virtual coins ਲਵੋ।</p><button class="btn secondary" style="margin-top:12px" onclick="dailyBonus()">Collect 50</button></div>
+ <div class="feature"><div class="emoji">🏆</div><b>Leaderboard</b><p>ਇਸ demo ਵਿੱਚ ਆਪਣਾ score ਬਣਾਓ ਅਤੇ ਦੋਸਤਾਂ ਨਾਲ compare ਕਰੋ।</p></div>
+ <div class="feature"><div class="emoji">👤</div><b>Player Profile</b><p>Login ਅਤੇ profile system ਅਗਲੇ development phase ਵਿੱਚ ਜੋੜਿਆ ਜਾਵੇਗਾ।</p></div>
+</section>
+<div class="notice">⚠️ ਇਹ ਸਿਰਫ਼ demo gaming website ਹੈ। ਸਾਰੇ coins ਸਿਰਫ਼ virtual points ਹਨ—ਇਨ੍ਹਾਂ ਦੀ ਕੋਈ ਨਕਦੀ ਕੀਮਤ ਨਹੀਂ, ਖਰੀਦ/ਵੇਚ ਜਾਂ withdrawal ਨਹੀਂ।</div>
+</main>
+<footer id="about">© 2026 LAVI GAMING · Made for fun · Virtual coins only</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><h2 id="modalTitle">Game</h2><p id="modalText"></p><div id="modalControls"></div><button class="btn secondary" onclick="closeModal()">Close</button></div></div>
+<script>
+let coins=1000;let lastBonus=localStorage.getItem('laviBonusDate')||'';
+function update(){document.getElementById('balance').textContent=coins.toLocaleString('en-IN')}
+function modal(title,text,controls=''){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('modalControls').innerHTML=controls;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function showInfo(){modal('Player Account','Login, profile ਅਤੇ cloud save ਅਗਲੇ version ਵਿੱਚ ਜੋੜੇ ਜਾਣਗੇ। ਇਹ version local demo ਹੈ।')}
+function dailyBonus(){let today=new Date().toDateString();if(lastBonus===today){modal('Daily Bonus','ਅੱਜ ਦਾ 50 coins bonus ਪਹਿਲਾਂ ਹੀ ਲੈ ਲਿਆ ਹੈ। ਕੱਲ੍ਹ ਮੁੜ ਆਓ!');return}coins+=50;lastBonus=today;localStorage.setItem('laviBonusDate',today);update();modal('Bonus Collected!','ਤੁਹਾਡੇ demo wallet ਵਿੱਚ 50 virtual coins ਜੋੜ ਦਿੱਤੇ ਗਏ ਹਨ।')}
+function play(type){
+ if(type==='quiz'){modal('Quick Quiz','ਭਾਰਤ ਦੀ ਰਾਜਧਾਨੀ ਕਿਹੜੀ ਹੈ?','<button class="btn" onclick="answerQuiz(false)">Mumbai</button> <button class="btn" onclick="answerQuiz(true)">New Delhi</button>');return}
+ if(type==='rps'){modal('Rock Paper Scissors','ਆਪਣਾ move ਚੁਣੋ:','<button class="btn" onclick="rps(\\'Rock\\')">🪨 Rock</button> <button class="btn" onclick="rps(\\'Paper\\')">📄 Paper</button> <button class="btn" onclick="rps(\\'Scissors\\')">✂️ Scissors</button>');return}
+ modal('Number Challenge','1 ਤੋਂ 10 ਵਿਚਕਾਰ ਇੱਕ ਨੰਬਰ ਚੁਣੋ। ਸਹੀ ਜਵਾਬ ਲਈ 10 demo coins ਮਿਲਣਗੇ।','<div style="display:flex;gap:8px;flex-wrap:wrap">'+Array.from({length:10},(_,i)=>`<button class="btn secondary" onclick="guess(${i+1})">${i+1}</button>`).join('')+'</div>');
+}
+function answerQuiz(ok){if(ok){coins+=10;update();modal('Correct!','ਵਧਾਈਆਂ! 10 virtual coins ਮਿਲੇ।')}else modal('Try Again','ਜਵਾਬ New Delhi ਹੈ।')}
+function rps(user){let opts=['Rock','Paper','Scissors'],cpu=opts[Math.floor(Math.random()*3)],win=user===cpu?'Tie':((user==='Rock'&&cpu==='Scissors')||(user==='Paper'&&cpu==='Rock')||(user==='Scissors'&&cpu==='Paper'))?'You win!':'Computer wins';if(win==='You win!'){coins+=10;update()}modal('Result',`You: ${user} · Computer: ${cpu} · ${win}${win==='You win!'?' You earned 10 virtual coins.':''}`)}
+function guess(n){let answer=Math.floor(Math.random()*10)+1;if(n===answer){coins+=10;update();modal('Correct!','ਸਹੀ ਨੰਬਰ! 10 virtual coins ਮਿਲੇ।')}else modal('Not this time',`ਸਹੀ ਨੰਬਰ ${answer} ਸੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।`)}
+update();
+</script>
+</body>
+</html>
